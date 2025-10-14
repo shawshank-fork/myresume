@@ -40,28 +40,36 @@ const OnboardingForm = ({ industries}) => {
     });
 
     const onSubmit = async (values) => {
+        try {
+            console.log("submitting", values)
 
-       try {
-        const formattedIndustry = `${values.industry}-${values.subIndustry
+            const formattedIndustry = `${values.industry}-${values.subIndustry
             .toLowerCase()
             .replace(/ /g, "-")}`;
-            
-         await updateUserFn({
+
+            console.log("formatted industry", formattedIndustry);
+
+            const result = await updateUserFn({
             ...values,
             industry: formattedIndustry,
-         }) ;
-       } catch (error) {
-         console.error("Onboarding Error:", error);
-       }
+            });
+
+            console.log("result from updateUserFn", result);
+
+            if (result?.success) {
+              toast.success("Profile completed successfully!");
+              router.push("/dashboard");
+              router.refresh();
+            } else {
+              console.error("updateUserFn failed or returned unexpected", result);  
+              toast.error("Something went wrong while saving your profile.");
+            }
+        } catch (error) {
+          console.error("Onboarding Error:", error);
+          toast.error("Something went wrong. Please try again.");
+        }
     };
 
-    useEffect(() => {
-        if(updateResult?.success && !updateLoading) {
-            toast.success("profile completed successfully!");
-            router.push("/dashboard");
-            router.refresh();
-        }
-    }, [updateResult, updateLoading]);
 
     const watchIndustry = watch("industry");
 
