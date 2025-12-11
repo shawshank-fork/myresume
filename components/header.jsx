@@ -72,7 +72,7 @@ const Header = async() => {
                 </SignedOut>
                 <SignedIn>
                         <UserButton
-                            afterSignOutUrl="/"
+                            signOutRedirectUrl="/"
                             appearance={{
                                 elements: {
                                     avatarBox: "w-10 h-10",
